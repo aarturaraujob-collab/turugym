@@ -1128,7 +1128,7 @@ function gConfirm(){
 }
 
 /* ---------- desafio 30 dias ---------- */
-const D30={start:"2026-11-21",days:30,users:["artur","laila","ester"],jokers:4};
+const D30={start:"2026-11-21",days:30,users:["artur","laila","ester"],jokers:8};
 const D30DEF={
   artur:{0:["E1","RW"],1:["A","RZ"],2:["E2","R1"],3:["B","RZ"],4:["E3","R4"],5:["C","RZ"],6:["D","R3"]},
   laila:{6:["LA","LK2"],0:["LB","LK3"],1:["LD","LK2"],2:["LE","LK2"],3:["LW","LK1"],4:["LO","LK1"],5:["LC","LK3"]},
@@ -1161,7 +1161,7 @@ function d30card(){
 function d30View(){
   const n=Math.min(D30.days,Math.max(0,Math.round((new Date(today()+"T12:00:00")-new Date(D30.start+"T12:00:00"))/864e5)+1));
   let h=hdr("Desafio 30 dias",`${br(D30.start)} a ${br(d30end())} · ${today()<D30.start?"começa em breve":today()>d30end()?"encerrado":"dia "+n+" de 30"}`,"home")+`<main>`;
-  h+=`<p class="note"><b>Check do dia:</b> treino <b>ou</b> cardio (20 min) já vale o dia ✅. O resto é bônus. <b>Pontos:</b> treino 3 · cardio 3 · água 1 · sono 7h 1 · proteína 1 (máx. 9 por dia). <b>Coringas:</b> cada um tem 4; um dia sem treino e sem cardio gasta 1 automaticamente. Sem coringa, o desafio cai, mas os pontos continuam contando. Só pela glória 🏆</p>`;
+  h+=`<p class="note"><b>Check do dia:</b> treino <b>ou</b> cardio (20 min) já vale o dia ✅. O resto é bônus. <b>Pontos:</b> treino 3 · cardio 3 · água 1 · sono 7h 1 · proteína 1 (máx. 9 por dia). <b>Coringas:</b> cada um tem 8; um dia sem treino e sem cardio gasta 1 automaticamente. Sem coringa, o desafio cai, mas os pontos continuam contando. Só pela glória 🏆</p>`;
   const S=D30.users.map(u=>({u,...d30status(u)})).sort((a,b)=>b.pts-a.pts);
   S.forEach((s,i)=>{
     const st=s.finished?"🏆 Desafio concluído!":s.lost?"❌ Caiu do desafio (pontos seguem valendo)":`🃏 ${D30.jokers-s.used} ${D30.jokers-s.used===1?"coringa":"coringas"} restantes`;
